@@ -21,6 +21,7 @@ def test_privileged_commands_ignore_caller_path(monkeypatch, tmp_path: Path) -> 
     hostile.chmod(0o755)
     monkeypatch.setenv("PATH", str(tmp_path))
     captured = []
+    monkeypatch.setattr(system, "trusted_executable", lambda path: str(path))
 
     def fake_run(command, *, check=True):
         captured.append(command)
